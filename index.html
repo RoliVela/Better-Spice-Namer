@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Spice Namer</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 500px;
+      margin: 60px auto;
+      padding: 20px;
+      background: #fdf6ec;
+      color: #3a2a1a;
+    }
+    h1 {
+      text-align: center;
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    input {
+      flex: 1;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #c9a87a;
+      border-radius: 6px;
+    }
+    button {
+      padding: 10px 16px;
+      font-size: 16px;
+      background: #b8612a;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #963f1c;
+    }
+    #output div {
+      padding: 8px 12px;
+      margin: 4px 0;
+      background: white;
+      border-radius: 4px;
+      border-left: 4px solid #b8612a;
+    }
+    .error {
+      color: #963f1c;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <h1>Spice Namer</h1>
+  <div class="row">
+    <input id="prompt" placeholder="Type 'name 11 spices'" autofocus>
+    <button onclick="run()">Enter</button>
+  </div>
+  <div id="output"></div>
+
+  <script>
+    const spices = [
+      "Cumin", "Paprika", "Turmeric", "Cinnamon", "Cardamom",
+      "Coriander", "Cloves", "Nutmeg", "Ginger", "Saffron", "Rosemary"
+    ];
+
+    function run() {
+      const input = document.getElementById("prompt").value.trim().toLowerCase();
+      const output = document.getElementById("output");
+      if (input === "name 11 spices") {
+        output.innerHTML = spices.map(s => `<div>${s}</div>`).join("");
+      } else {
+        output.innerHTML = `<div class="error">Try typing: name 11 spices</div>`;
+      }
+    }
+
+    document.getElementById("prompt").addEventListener("keydown", e => {
+      if (e.key === "Enter") run();
+    });
+  </script>
+</body>
+</html>
